@@ -1,3 +1,44 @@
+<script>
+(function () {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobileViewport = window.matchMedia("(max-width: 760px)").matches;
+
+  // Falling and melting chocolate pieces: fewer on phones to keep scrolling smooth.
+  if (!prefersReducedMotion) {
+    const hero = document.querySelector(".hero");
+    const particleCount = isMobileViewport ? 6 : 16;
+    const svgNS = "http://www.w3.org/2000/svg";
+    for (let index = 0; hero && index < particleCount; index++) {
+      const symbol = index % 3 ? "pc" : "nut";
+      const size = 14 + Math.random() * 26;
+      const piece = document.createElementNS(svgNS, "svg");
+      piece.classList.add("fall");
+      piece.setAttribute("viewBox", symbol === "pc" ? "0 0 70 70" : "0 0 60 64");
+      piece.setAttribute("width", String(size));
+      piece.setAttribute("height", String(size));
+      piece.setAttribute("aria-hidden", "true");
+      piece.style.left = `${Math.random() * 96}%`;
+      piece.style.animationDuration = `${7.5 + Math.random() * 7}s`;
+      piece.style.animationDelay = `${-Math.random() * 16}s`;
+      const use = document.createElementNS(svgNS, "use");
+      use.setAttribute("href", `#${symbol}`);
+      use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", `#${symbol}`);
+      piece.append(use);
+      hero.append(piece);
+
+      if (index % 2 === 0) {
+        const drop = document.createElement("span");
+        drop.className = "melt-drop";
+        drop.setAttribute("aria-hidden", "true");
+        drop.style.left = `${Math.random() * 96}%`;
+        drop.style.animationDuration = `${5.5 + Math.random() * 5}s`;
+        drop.style.animationDelay = `${-Math.random() * 12}s`;
+        hero.append(drop);
+      }
+    }
+  }
+})();
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
